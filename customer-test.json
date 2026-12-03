@@ -1,0 +1,57 @@
+{
+ "version": 1,
+ "channel": "apify",
+ "customer": "A sitemap owner runs the Actor on https://www.redhat.com/sitemap.xml with a fresh snapshot key; the dataset gets 23 rows, all status NEW, one per URL in the sitemap.",
+ "account": "apify",
+ "actorId": "1EkYue4MgZLVQRfMB",
+ "sourceHash": "82ebb898f93e02bd7f3ee4cb0658a573360b532224c1614f193a8894ddd5d78c",
+ "requirePublic": false,
+ "cases": [
+  {
+   "name": "real customer input",
+   "role": "customer",
+   "input": {
+    "snapshotKey": "scf_v07",
+    "targetUrl": "https://www.redhat.com/sitemap.xml"
+   },
+   "runId": "x1ch21MrWOYBgcRk0",
+   "expect": {
+    "minItems": 23,
+    "keys": [
+     "0.url",
+     "0.status",
+     "0.previousLastmod",
+     "0.currentLastmod",
+     "0.changefreq",
+     "0.priority"
+    ],
+    "equals": {
+     "0.status": "NEW"
+    }
+   }
+  },
+  {
+   "name": "different edge input",
+   "role": "edge",
+   "input": {
+    "snapshotKey": "scf_v07",
+    "targetUrl": "https://files.catbox.moe/irb5zu.xml"
+   },
+   "runId": "haCv87mh8NorXBi4O",
+   "expect": {
+    "minItems": 3,
+    "keys": [
+     "0.url",
+     "0.status",
+     "0.previousLastmod",
+     "0.currentLastmod",
+     "0.changefreq",
+     "0.priority"
+    ],
+    "equals": {
+     "0.status": "REMOVED"
+    }
+   }
+  }
+ ]
+}
