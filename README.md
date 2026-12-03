@@ -4,7 +4,7 @@ A [Apify Actor](https://apify.com/store/PpOb56Wvwr1qcG9aT) that watches a websit
 
 Give it a sitemap URL. Each run downloads the sitemap, compares it with the snapshot saved by the previous run (same `snapshotKey`), and writes **one dataset row per changed URL** with status `added`, `unchanged`, or `removed`. Schedule it hourly or daily and you get a change feed of a website's sitemap — no polling logic, no storage to manage.
 
-**Price:** $0.10 per run (PAY_PER_EVENT — you pay only for runs that produce results).
+**Price:** $0.001 per result (PAY_PER_RESULT — you pay per changed URL row, not per run).
 
 **Actor:** [`sitemap-change-feed` v0.7](https://apify.com/store/PpOb56Wvwr1qcG9aT) — Python 3, standard library only, no external dependencies.
 
@@ -74,7 +74,7 @@ export APIFY_TOKEN=your-token-here
 
 # Run the Actor on a sitemap
 curl -s -X POST \
-  "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/runs?token=$APIFY_TOKEN" \
+  "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/runs?token=$APIFY_TOKEN" \
   -H "Content-Type: application/json" \
   -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
 ```
@@ -83,7 +83,7 @@ The response contains a `runId`. Poll the run until it finishes, then read the d
 
 ```bash
 # Wait for the run (replace RUN_ID)
-curl -s "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/runs/RUN_ID?token=$APIFY_TOKEN"
+curl -s "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/runs/RUN_ID?token=$APIFY_TOKEN"
 
 # Read the dataset rows
 curl -s "https://api.apify.com/v2/datasets/DATASET_ID/items?token=$APIFY_TOKEN&limit=100"
@@ -104,7 +104,7 @@ from apify_client import ApifyClient
 client = ApifyClient("your-token-here")
 
 # Run the Actor
-run = client.actor("1EkYue4MgZLVQRfMB").call(
+run = client.actor("PpOb56Wvwr1qcG9aT").call(
     input_data={"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"},
     wait_for_finish=True,
 )

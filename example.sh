@@ -18,7 +18,7 @@
 
 set -euo pipefail
 
-ACTOR_ID="1EkYue4MgZLVQRfMB"
+ACTOR_ID="PpOb56Wvwr1qcG9aT"
 SITEMAP_URL="${1:-https://www.redhat.com/sitemap.xml}"
 SNAPSHOT_KEY="${2:-example-$(date +%s)}"
 
