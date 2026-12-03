@@ -37,10 +37,7 @@ echo ""
 
 # 1. Start the run
 echo "Starting run..."
-RESPONSE=$(curl -s -X POST \
-  "https://api.apify.com/v2/acts/${ACTOR_ID}/runs?token=${APIFY_TOKEN}" \
-  -H "Content-Type: application/json" \
-  -d "{\"targetUrl\": \"${SITEMAP_URL}\", \"snapshotKey\": \"${SNAPSHOT_KEY}\"}")
+RESPONSE=$(curl -s -X POST "https://api.apify.com/v2/acts/${ACTOR_ID}/runs?token=${APIFY_TOKEN}" -H "Content-Type: application/json" -d "{\"targetUrl\": \"${SITEMAP_URL}\", \"snapshotKey\": \"${SNAPSHOT_KEY}\"}")
 
 RUN_ID=$(echo "$RESPONSE" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['id'])" 2>/dev/null \
   || echo "$RESPONSE" | jq -r '.data.id')
