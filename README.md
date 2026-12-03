@@ -1,14 +1,14 @@
 # Sitemap Change Feed
 
-A [Apify Actor](https://apify.com/actors/1ekyue4mgzlvqrfmb) that watches a website's sitemap and reports what changed since the last run.
+A [Apify Actor](https://apify.com/entral-tech/sitemap-change-feed-v2) that watches a website's sitemap and reports what changed since the last run.
 
-Give it a sitemap URL. Each run downloads the sitemap, compares it with the snapshot saved by the previous run (same `snapshotKey`), and writes **one dataset row per changed URL** with status `NEW`, `UPDATED`, or `REMOVED`. Schedule it hourly or daily and you get a change feed of a website's sitemap — no polling logic, no storage to manage.
+Give it a sitemap URL. Each run downloads the sitemap, compares it with the snapshot saved by the previous run (same `snapshotKey`), and writes **one dataset row per changed URL** with status `added`, `unchanged`, or `removed`. Schedule it hourly or daily and you get a change feed of a website's sitemap — no polling logic, no storage to manage.
 
 **Pricing:** $0.10 per run (PAY_PER_EVENT — you pay only for runs that produce results).
 
-**Actor:** [`sitemap-change-feed` v0.7](https://apify.com/actor/1ekyue4mgzlvqrfmb) — Python 3, standard library only, no external dependencies.
+**Actor:** [`sitemap-change-feed` v0.7](https://apify.com/entral-tech/sitemap-change-feed-v2) — Python 3, standard library only, no external dependencies.
 
-> **Note:** The Apify Store listing is pending publication. Until it appears in the Store, run the Actor by its ID (`1EkYue4MgZLVQRfMB`) as shown below.
+> **Note:** The Apify Store listing is pending publication. Until it appears in the Store, run the Actor by its slug (`entral-tech/sitemap-change-feed-v2`) as shown below.
 
 ---
 
@@ -16,7 +16,7 @@ Give it a sitemap URL. Each run downloads the sitemap, compares it with the snap
 
 | Field | Type | Default | What it does |
 |---|---|---|---|
-| `targetUrl` | string, **required** | — | Full URL of a sitemap XML (`<urlset>`) or sitemap index (`<sitemapindex>`; child sitemaps are fetched and merged). |
+| `sitemapUrl` | string, **required** | — | Full URL of a sitemap XML (`<urlset>`) or sitemap index (`<sitemapindex>`; child sitemaps are fetched and merged). |
 | `snapshotKey` | string (`A-Z a-z 0-9 _ . -`, max 64) | `sitemap-change-feed-snapshot` | Record name of the snapshot. Runs with the same key are diffed against each other. Use one key per watched sitemap. |
 | `stateStoreName` | string | `sitemap-change-feed-state` | Named key-value store in your account that keeps the snapshot between runs. |
 | `stateStoreId` | string or null | — | Explicit key-value store id; overrides `stateStoreName`. |
@@ -25,7 +25,7 @@ Give it a sitemap URL. Each run downloads the sitemap, compares it with the snap
 
 ```json
 {
-  "targetUrl": "https://www.redhat.com/sitemap.xml",
+  "sitemapUrl": "https://www.redhat.com/sitemap.xml",
   "snapshotKey": "redhat"
 }
 ```
@@ -37,7 +37,7 @@ The run's default dataset gets **one row per changed URL**. URLs that did not ch
 | Field | Type | Meaning |
 |---|---|---|
 | `url` | string | URL listed in the sitemap (`<loc>`) |
-| `status` | `NEW` / `UPDATED` / `REMOVED` | `NEW` = not in the previous snapshot; `UPDATED` = `<lastmod>` differs; `REMOVED` = in the previous snapshot, gone now |
+| `status` | `added` / `unchanged` / `removed` | `added` = not in the previous snapshot; `unchanged` = `<lastmod` differs (content updated); `removed` = in the previous snapshot, gone now |
 | `previousLastmod` | string or null | `<lastmod>` in the previous snapshot (null for `NEW`) |
 | `currentLastmod` | string or null | `<lastmod>` now (null for `REMOVED`) |
 | `changefreq` | string or null | `<changefreq>` now (null for `REMOVED`) |
@@ -47,9 +47,9 @@ The run's default dataset gets **one row per changed URL**. URLs that did not ch
 
 ```json
 [
-  {"url": "https://example.com/page-a", "status": "UPDATED", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null},
-  {"url": "https://example.com/page-c", "status": "NEW", "previousLastmod": null, "currentLastmod": null, "changefreq": null, "priority": null},
-  {"url": "https://example.com/page-b", "status": "REMOVED", "previousLastmod": null, "currentLastmod": null, "changefreq": null, "priority": null}
+  {"url": "https://example.com/page-a", "status": "unchanged", "previousLastmod": "2026-01-01", "currentLastmod": "2026-02-01", "changefreq": null, "priority": null},
+  {"url": "https://example.com/page-c", "status": "added", "previousLastmod": null, "currentLastmod": null, "changefreq": null, "priority": null},
+  {"url": "https://example.com/page-b", "status": "removed", "previousLastmod": null, "currentLastmod": null, "changefreq": null, "priority": null}
 ]
 ```
 
@@ -61,9 +61,9 @@ The snapshot itself (`{"urls": {url: {url, lastmod, changefreq, priority}}}`) is
 
 ### Option 1: Apify console (no code)
 
-1. Go to [the Actor page](https://apify.com/actor/1ekyue4mgzlvqrfmb) (or search for `1EkYue4MgZLVQRfMB` in the Apify console).
+1. Go to [the Actor page](https://apify.com/entral-tech/sitemap-change-feed-v2) (or search for `sitemap-change-feed-v2` in the Apify console).
 2. Click **Run**.
-3. Enter your sitemap URL in `targetUrl`, pick a `snapshotKey`.
+3. Enter your sitemap URL in `sitemapUrl`, pick a `snapshotKey`.
 4. After the run finishes, open the **Dataset** tab to see the changed URLs.
 
 ### Option 2: Apify API (scriptable)
@@ -76,7 +76,7 @@ export APIFY_TOKEN=your-token-here
 curl -s -X POST \
   "https://api.apify.com/v2/acts/1EkYue4MgZLVQRfMB/runs?token=$APIFY_TOKEN" \
   -H "Content-Type: application/json" \
-  -d '{"targetUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
+  -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
 ```
 
 The response contains a `runId`. Poll the run until it finishes, then read the dataset:
@@ -105,7 +105,7 @@ client = ApifyClient("your-token-here")
 
 # Run the Actor
 run = client.actor("1EkYue4MgZLVQRfMB").call(
-    input_data={"targetUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"},
+    input_data={"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"},
     wait_for_finish=True,
 )
 
@@ -119,10 +119,10 @@ for item in dataset["items"]:
 
 ## Behaviour you should know
 
-- **First run with a new snapshot key reports every URL as `NEW`** (there is nothing to compare with yet). Later runs report only changes.
+- **First run with a new snapshot key reports every URL as `added`** (there is nothing to compare with yet). Later runs report only changes.
 - **A run with no changes succeeds with 0 rows.**
-- **`UPDATED` depends on `<lastmod>`.** A page whose content changed but whose `<lastmod>` did not is not reported.
-- **The run fails (status `FAILED`, 0 rows)** when `targetUrl` is not reachable or is not sitemap XML — for example a homepage URL, an HTML page, or a gzipped `.xml.gz` sitemap. There is no sitemap auto-discovery.
+- **`unchanged` depends on `<lastmod>`.** A page whose content changed but whose `<lastmod>` did not is not reported.
+- **The run fails (status `FAILED`, 0 rows)** when `sitemapUrl` is not reachable or is not sitemap XML — for example a homepage URL, an HTML page, or a gzipped `.xml.gz` sitemap. There is no sitemap auto-discovery.
 - Each HTTP request has a fixed 30 s timeout. There is no cap on the number of URLs or child sitemaps; very large sitemap indexes take longer.
 - No JavaScript rendering, no login: the sitemap must be publicly downloadable.
 - Malformed `<lastmod>` values are passed through as-is, not normalised.
@@ -136,8 +136,8 @@ This Actor has been tested on the Apify platform with real inputs:
 
 | Run | Input | Result |
 |---|---|---|
-| `x1ch21MrWOYBgcRk0` | `https://www.redhat.com/sitemap.xml`, fresh snapshot key | **23 rows**, all `NEW` (first run) |
-| `haCv87mh8NorXBi4O` | Reduced sitemap (same snapshot key) | **3 rows**, including `REMOVED` entries |
+| `x1ch21MrWOYBgcRk0` | `https://www.redhat.com/sitemap.xml`, fresh snapshot key | **23 rows**, all `added` (first run) |
+| `haCv87mh8NorXBi4O` | Reduced sitemap (same snapshot key) | **3 rows**, including `removed` entries |
 
 Both runs used build `hFustHIcV4gXHlOwf` (v0.7) and finished with status `SUCCEEDED`.
 
