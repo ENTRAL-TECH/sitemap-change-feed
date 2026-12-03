@@ -1,14 +1,14 @@
 # Sitemap Change Feed
 
-A [Apify Actor](https://apify.com/entral-tech/sitemap-change-feed-v2) that watches a website's sitemap and reports what changed since the last run.
+A [Apify Actor](https://apify.com/store/PpOb56Wvwr1qcG9aT) that watches a website's sitemap and reports what changed since the last run.
 
 Give it a sitemap URL. Each run downloads the sitemap, compares it with the snapshot saved by the previous run (same `snapshotKey`), and writes **one dataset row per changed URL** with status `added`, `unchanged`, or `removed`. Schedule it hourly or daily and you get a change feed of a website's sitemap — no polling logic, no storage to manage.
 
 **Pricing:** $0.10 per run (PAY_PER_EVENT — you pay only for runs that produce results).
 
-**Actor:** [`sitemap-change-feed` v0.7](https://apify.com/entral-tech/sitemap-change-feed-v2) — Python 3, standard library only, no external dependencies.
+**Actor:** [`sitemap-change-feed` v0.7](https://apify.com/store/PpOb56Wvwr1qcG9aT) — Python 3, standard library only, no external dependencies.
 
-> **Note:** The Apify Store listing is pending publication. Until it appears in the Store, run the Actor by its slug (`entral-tech/sitemap-change-feed-v2`) as shown below.
+> **Note:** The Apify Store listing is live at [apify.com/store/PpOb56Wvwr1qcG9aT](https://apify.com/store/PpOb56Wvwr1qcG9aT).
 
 ---
 
@@ -61,7 +61,7 @@ The snapshot itself (`{"urls": {url: {url, lastmod, changefreq, priority}}}`) is
 
 ### Option 1: Apify console (no code)
 
-1. Go to [the Actor page](https://apify.com/entral-tech/sitemap-change-feed-v2) (or search for `sitemap-change-feed-v2` in the Apify console).
+1. Go to [the Actor page](https://apify.com/store/PpOb56Wvwr1qcG9aT) (or search for `sitemap-change-feed-v2` in the Apify console).
 2. Click **Run**.
 3. Enter your sitemap URL in `sitemapUrl`, pick a `snapshotKey`.
 4. After the run finishes, open the **Dataset** tab to see the changed URLs.
