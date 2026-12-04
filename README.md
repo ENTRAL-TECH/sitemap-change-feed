@@ -4,6 +4,8 @@ A [Apify Actor](https://apify.com/store/PpOb56Wvwr1qcG9aT) that watches a websit
 
 Give it a sitemap URL. Each run downloads the sitemap, compares it with the snapshot saved by the previous run (same `snapshotKey`), and writes **one dataset row per changed URL** with status `added`, `unchanged`, or `removed`. Schedule it hourly or daily and you get a change feed of a website's sitemap — no polling logic, no storage to manage.
 
+**Who it is for:** web agencies and SEO teams that monitor client sitemaps — schedule it per client site and get a change feed (NEW / UPDATED / REMOVED URLs) without writing polling code yourself.
+
 **Price:** $0.001 per result (pay-per-result — you pay per changed URL row, not per run).
 
 **Actor:** [`sitemap-change-feed` v0.7](https://apify.com/store/PpOb56Wvwr1qcG9aT) — Python 3, standard library only, no external dependencies.
@@ -141,6 +143,18 @@ Both runs used build `hFustHIcV4gXHlOwf` (v0.7) and finished with status `SUCCEE
 The full delivery evidence (inputs, outputs, run IDs) is in [`customer-test.json`](customer-test.json).
 
 ---
+
+
+## Other ENTRAL actors
+
+This Actor is one of four public pay-per-result actors on [entral.tech](https://entral.tech) (all Apify Store, pay-per-result):
+
+| Actor | What it does | Apify Store |
+|---|---|---|
+| Sitemap Change Feed (this repo) | Watches a sitemap and reports NEW / UPDATED / REMOVED URLs | [apify.com/actors/PpOb56Wvwr1qcG9aT](https://apify.com/actors/PpOb56Wvwr1qcG9aT) |
+| Web Scraper | Structured data from any public web page — titles, links, tables, meta | [apify.com/actors/1EkYue4MgZLVQRfMB](https://apify.com/actors/1EkYue4MgZLVQRfMB) |
+| Google Maps Extractor | Business listings, reviews and ratings for any search query | [apify.com/actors/U5WjidGzovhKI2Osk](https://apify.com/actors/U5WjidGzovhKI2Osk) |
+| LinkedIn Profile Scraper | Public profile data — name, headline, location, connections count | [apify.com/actors/ih4GenaEXJH3BKdYc](https://apify.com/actors/ih4GenaEXJH3BKdYc) |
 
 ## License
 
