@@ -72,7 +72,7 @@ The snapshot itself (`{"urls": {url: {url, lastmod, changefreq, priority}}}`) is
 # Set your token (free Apify account works)
 export APIFY_TOKEN=your-token-here
 
-# Run the Actor on a sitemap (single line, paste as-is)
+# Run the Actor on a sitemap (a curl line with the full actor URL, paste as-is)
 curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/runs?token=$APIFY_TOKEN" -H "Content-Type: application/json" -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
 ```
 
