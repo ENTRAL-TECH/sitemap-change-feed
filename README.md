@@ -75,7 +75,7 @@ The snapshot itself (`{"urls": {url: {url, lastmod, changefreq, priority}}}`) is
 export APIFY_TOKEN=your-token-here
 
 # Run the Actor on a sitemap — a curl command with a full URL (not truncated), paste as-is
-curl -s -X POST "https://api.apify.com/v2/acts/PpOb56Wvwr1qcG9aT/runs?token=$APIFY_TOKEN" -H "Content-Type: application/json" -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
+curl -s -X POST "https://api.apify.com/v2/actors/PpOb56Wvwr1qcG9aT/runs?token=$APIFY_TOKEN" -H "Content-Type: application/json" -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
 ```
 
 The response contains a `runId`. Poll the run until it finishes, then read the dataset:
