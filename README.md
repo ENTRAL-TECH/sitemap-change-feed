@@ -4,7 +4,7 @@ A [Apify Actor](https://apify.com/store/PpOb56Wvwr1qcG9aT) that watches a websit
 
 Give it a sitemap URL. Each run downloads the sitemap, compares it with the snapshot saved by the previous run (same `snapshotKey`), and writes **one dataset row per changed URL** with status `added`, `unchanged`, or `removed`. Schedule it hourly or daily and you get a change feed of a website's sitemap — no polling logic, no storage to manage.
 
-**Price:** $0.001 per result (PAY_PER_RESULT — you pay per changed URL row, not per run).
+**Price:** $0.001 per result (pay-per-result — you pay per changed URL row, not per run).
 
 **Actor:** [`sitemap-change-feed` v0.7](https://apify.com/store/PpOb56Wvwr1qcG9aT) — Python 3, standard library only, no external dependencies.
 
