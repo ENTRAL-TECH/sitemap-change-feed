@@ -6,7 +6,7 @@ Give it a sitemap URL. Each run downloads the sitemap, compares it with the snap
 
 **Who it is for:** web agencies and SEO teams that monitor client sitemaps — schedule it per client site and get a change feed (NEW / UPDATED / REMOVED URLs) without writing polling code yourself.
 
-**Price:** $0.001 per result (pay-per-result — you pay per changed URL row, not per run).
+**Price:** $0.001 per result (pay-per-result / PAY_PER_EVENT — you pay per changed URL row, not per run).
 
 **Actor:** [`sitemap-change-feed` v0.7](https://apify.com/store/PpOb56Wvwr1qcG9aT) — Python 3, standard library only, no external dependencies.
 
@@ -75,7 +75,7 @@ The snapshot itself (`{"urls": {url: {url, lastmod, changefreq, priority}}}`) is
 export APIFY_TOKEN=your-token-here
 
 # Run the Actor on a sitemap — a curl command with a full URL (not truncated), paste as-is
-curl -s -X POST "https://api.apify.com/v2/actors/PpOb56Wvwr1qcG9aT/runs?token=$APIFY_TOKEN" -H "Content-Type: application/json" -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
+curl -sfL -X POST "https://api.apify.com/v2/actors/PpOb56Wvwr1qcG9aT/runs?token=$APIFY_TOKEN" -H "Content-Type: application/json" -d '{"sitemapUrl": "https://www.redhat.com/sitemap.xml", "snapshotKey": "redhat"}'
 ```
 
 The response contains a `runId`. Poll the run until it finishes, then read the dataset:
